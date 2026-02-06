@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine?</title>
+
+<style>
+  * {
+      box-sizing: border-box;
+          user-select: none;
+            }
+
+              body {
+                  margin: 0;
+                      height: 100vh;
+                          font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+                              background: black;
+                                  overflow: hidden;
+                                    }
+
+                                      .screen {
+                                          position: relative;
+                                              height: 100vh;
+                                                  width: 100vw;
+                                                    }
+
+                                                      video {
+                                                          position: absolute;
+                                                              inset: 0;
+                                                                  width: 100%;
+                                                                      height: 100%;
+                                                                          object-fit: cover;
+                                                                            }
+
+                                                                              .overlay {
+                                                                                  position: absolute;
+                                                                                      inset: 0;
+                                                                                          background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.2));
+                                                                                            }
+
+                                                                                              .content {
+                                                                                                  position: absolute;
+                                                                                                      bottom: 0;
+                                                                                                          width: 100%;
+                                                                                                              padding: 24px;
+                                                                                                                  color: white;
+                                                                                                                      text-align: center;
+                                                                                                                        }
+
+                                                                                                                          h1 {
+                                                                                                                              font-size: 32px;
+                                                                                                                                  margin-bottom: 30px;
+                                                                                                                                    }
+
+                                                                                                                                      .buttons {
+                                                                                                                                          position: relative;
+                                                                                                                                              height: 160px;
+                                                                                                                                                  margin-bottom: 40px;
+                                                                                                                                                    }
+
+                                                                                                                                                      button {
+                                                                                                                                                          border: none;
+                                                                                                                                                              border-radius: 999px;
+                                                                                                                                                                  padding: 14px 26px;
+                                                                                                                                                                      font-size: 18px;
+                                                                                                                                                                          cursor: pointer;
+                                                                                                                                                                            }
+
+                                                                                                                                                                              #yesBtn {
+                                                                                                                                                                                  background: #ff2d55;
+                                                                                                                                                                                      color: white;
+                                                                                                                                                                                          margin-bottom: 20px;
+                                                                                                                                                                                            }
+
+                                                                                                                                                                                              #noBtn {
+                                                                                                                                                                                                  position: absolute;
+                                                                                                                                                                                                      background: #444;
+                                                                                                                                                                                                          color: white;
+                                                                                                                                                                                                              transition: transform 0.15s;
+                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                  .musicHint {
+                                                                                                                                                                                                                      position: absolute;
+                                                                                                                                                                                                                          top: 20px;
+                                                                                                                                                                                                                              right: 20px;
+                                                                                                                                                                                                                                  font-size: 14px;
+                                                                                                                                                                                                                                      opacity: 0.8;
+                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                        </style>
+                                                                                                                                                                                                                                        </head>
+
+                                                                                                                                                                                                                                        <body>
+
+                                                                                                                                                                                                                                        <div class="screen">
+
+                                                                                                                                                                                                                                          <!-- VIDEO BACKGROUND -->
+                                                                                                                                                                                                                                            <video autoplay muted loop playsinline>
+                                                                                                                                                                                                                                                <!-- Replace with your own romantic video if you want -->
+                                                                                                                                                                                                                                                    <source src="https://cdn.coverr.co/videos/coverr-couple-in-love-5175/1080p.mp4" type="video/mp4">
+                                                                                                                                                                                                                                                      </video>
+
+                                                                                                                                                                                                                                                        <div class="overlay"></div>
+
+                                                                                                                                                                                                                                                          <!-- BACKGROUND MUSIC -->
+                                                                                                                                                                                                                                                            <audio id="bgMusic" loop>
+                                                                                                                                                                                                                                                                <!-- Replace with your own song file -->
+                                                                                                                                                                                                                                                                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                                                                                                                                                                                                                                                                      </audio>
+
+                                                                                                                                                                                                                                                                        <div class="musicHint">🔊 Tap anywhere for music</div>
+
+                                                                                                                                                                                                                                                                          <div class="content">
+                                                                                                                                                                                                                                                                              <h1>Will you be my Valentine? 💖</h1>
+
+                                                                                                                                                                                                                                                                                  <button id="yesBtn" onclick="yes()">Yes 🥰</button>
+
+                                                                                                                                                                                                                                                                                      <div class="buttons">
+                                                                                                                                                                                                                                                                                            <button id="noBtn">No 😈</button>
+                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                  </div>
+                                                                                                                                                                                                                                                                                                  </div>
+
+                                                                                                                                                                                                                                                                                                  <script>
+                                                                                                                                                                                                                                                                                                    const noBtn = document.getElementById("noBtn");
+                                                                                                                                                                                                                                                                                                      const buttons = document.querySelector(".buttons");
+                                                                                                                                                                                                                                                                                                        const music = document.getElementById("bgMusic");
+
+                                                                                                                                                                                                                                                                                                          function moveButton() {
+                                                                                                                                                                                                                                                                                                              const maxX = buttons.clientWidth - noBtn.offsetWidth;
+                                                                                                                                                                                                                                                                                                                  const maxY = buttons.clientHeight - noBtn.offsetHeight;
+
+                                                                                                                                                                                                                                                                                                                      const x = Math.random() * maxX;
+                                                                                                                                                                                                                                                                                                                          const y = Math.random() * maxY;
+
+                                                                                                                                                                                                                                                                                                                              noBtn.style.transform = `translate(${x}px, ${y}px)`;
+                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                  noBtn.addEventListener("mouseover", moveButton);
+                                                                                                                                                                                                                                                                                                                                    noBtn.addEventListener("touchstart", moveButton);
+
+                                                                                                                                                                                                                                                                                                                                      function yes() {
+                                                                                                                                                                                                                                                                                                                                          document.body.innerHTML = `
+                                                                                                                                                                                                                                                                                                                                                <div style="
+                                                                                                                                                                                                                                                                                                                                                        height:100vh;
+                                                                                                                                                                                                                                                                                                                                                                display:flex;
+                                                                                                                                                                                                                                                                                                                                                                        align-items:center;
+                                                                                                                                                                                                                                                                                                                                                                                justify-content:center;
+                                                                                                                                                                                                                                                                                                                                                                                        font-size:32px;
+                                                                                                                                                                                                                                                                                                                                                                                                background:#ff2d55;
+                                                                                                                                                                                                                                                                                                                                                                                                        color:white;
+                                                                                                                                                                                                                                                                                                                                                                                                                text-align:center;
+                                                                                                                                                                                                                                                                                                                                                                                                                        padding:20px;">
+                                                                                                                                                                                                                                                                                                                                                                                                                                YAY 💘💘<br>You’re my Valentine 🥹
+                                                                                                                                                                                                                                                                                                                                                                                                                                      </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                          `;
+                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                              // Mobile autoplay workaround
+                                                                                                                                                                                                                                                                                                                                                                                                                                                document.body.addEventListener("click", () => {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    music.play();
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      }, { once: true });
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      </script>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      </body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      </html>
